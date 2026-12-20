@@ -1,0 +1,140 @@
+[
+ {
+  "number": 1,
+  "name": "Introduction & Financial Terms and Concepts",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/10802d98a8af7ca93a024eac0cb0dded_MIT18_S096F13_lecnote1.pdf",
+  "hash": "eb3e98f45ee8aefa02dab80f5b5738d23e18a80cdf09606e0822830fe67ee1b1"
+ },
+ {
+  "number": 2,
+  "name": "Linear Algebra",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/bf77e900565f6487e3f46ba38dcc6dd6_MIT18_S096F13_lecnote2.pdf",
+  "hash": "a834ef8c5e07d5372c6957bdf7ed17d6d4cccc3c66a97469fd9e0e6b6febb1f0"
+ },
+ {
+  "number": 3,
+  "name": "Probability Theory",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/94dc1d08ef12065198102ae23b2e4a8f_MIT18_S096F13_lecnote3.pdf",
+  "hash": "a630009f48bf98fd64167d715dfdd5a08c7a5e2f751e34c3774cecad1f2660c1"
+ },
+ {
+  "number": 5,
+  "name": "Stochastic Processes I",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/f5784e4facf3de690210d17c97358eba_MIT18_S096F13_lecnote5.pdf",
+  "hash": "627b1b992df8e1a468e375d3a4f796f6bcae961b3d334544d5ba717548489d20"
+ },
+ {
+  "number": 6,
+  "name": "Regression Analysis",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/fc0c08db6b497cc3bd09020aec39f9b5_MIT18_S096F13_lecnote6.pdf",
+  "hash": "effc91fa01bccc400081cf513e535b53c45def0f8b7f5d963b9e2716e1dfc8cc"
+ },
+ {
+  "number": 7,
+  "name": "Value At Risk (VAR) Models",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/8c9f9d321f7c8bb34b289f178f7cfc32_MIT18_S096F13_lecnote7.pdf",
+  "hash": "a20402ab030fa5b0e02da3161e8f8ebacd70a6b9295cad451c9708cc12f5a019"
+ },
+ {
+  "number": 8,
+  "name": "Time Series Analysis I",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/1926c83ecd7ea700f7cb63914c6d7c0f_MIT18_S096F13_lecnote8.pdf",
+  "hash": "bde076d13b4c67135957aaa572fe46d582aa9faf7abc1420b0bc0adea7a3e835"
+ },
+ {
+  "number": 9,
+  "name": "Volatility Modeling",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/32f868169964ba3cf5015de880cf2172_MIT18_S096F13_lecnote9.pdf",
+  "hash": "5b2741259d47484e8f46912dd6fad801abb4f35a4ddcd0306969db64aa5ce458"
+ },
+ {
+  "number": 10,
+  "name": "Regularized Pricing and Risk Models",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/0d3edf3e95c22b1b217a0ec8b59d8ecc_MIT18_S096F13_lecnote10.pdf",
+  "hash": "ef3d563c50f75f60531bc7b4a93d7cca718459054bbbeca8b0015aae4da73646"
+ },
+ {
+  "number": 11,
+  "name": "Time Series Analysis II",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/e4cd8dc88db55a6049b4d2aa3e4a1fb1_MIT18_S096F13_lecnote11.pdf",
+  "hash": "117dac3f441be00e2056845d8f019ccd096a958cb9a83b0c46d79699fb09b367"
+ },
+ {
+  "number": 12,
+  "name": "Time Series Analysis III",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/2878a31dc5f908839d3c66f61f41f85c_MIT18_S096F13_lecnote12.pdf",
+  "hash": "22a732b3956108aad1c47896a2d2e2a961eaee758fb13f7eb4ed7d259547daff"
+ },
+ {
+  "number": 13,
+  "name": "Commodity Models",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/7ba72c0dc888b352d301736029456ee9_MIT18_S096F13_lecnote13.pdf",
+  "hash": "00f80552beba442b9b6d314335414399dc99b7ba286872065f5d2a4440e0ec70"
+ },
+ {
+  "number": 14,
+  "name": "Portfolio Theory",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/bba02164ba6642f7d516df35347aec01_MIT18_S096F13_lecnote14.pdf",
+  "hash": "191be66375c0d7f1b4fb7ef083de9e3c55a16bacdbefb0dcce4cc814bcc1d5ae"
+ },
+ {
+  "number": 15,
+  "name": "Factor Modeling",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/3c8e688538b350a73a8c1cd46056fc5a_MIT18_S096F13_lecnote15.pdf",
+  "hash": "5339e640646f437154374ddf7e0b0d7aa7aa6acb9bb657df8102479e79d84bc6"
+ },
+ {
+  "number": 16,
+  "name": "Portfolio Management",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/d36136adb6ab4d3d841df5e31824bf81_MIT18_S096F13_lecnote16.pdf",
+  "hash": "6ad7f3e6b789cb87b048d349e0783db10d755fae807eb87bce21eaedf4ef84c6"
+ },
+ {
+  "number": 17,
+  "name": "Stochastic Processes II",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/3b97c6b0c282dd9dc024c4c7ffe3fba8_MIT18_S096F13_lecnote17.pdf",
+  "hash": "a7f68443a8d54c9bd7e03b36d6754f3a19c19dcb3d60d7e766afb95f5002f87b"
+ },
+ {
+  "number": 18,
+  "name": "Itō Calculus",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/ef2c66c8079ba656210ad1fd4a5e2fa8_MIT18_S096F13_lecnote18.pdf",
+  "hash": "8d91651562804f564a3c212f97e86885fe3b6d614ad82269a73f95c9984cab83"
+ },
+ {
+  "number": 19,
+  "name": "Black-Scholes Formula & Risk-neutral Valuation",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/d19208c017ada04f9261cfb41ab8d702_MIT18_S096F13_lecnote19.pdf",
+  "hash": "2c44262f18243a3f0b0231393bfc6e62421be1a9f5683070b5a9df5e9373d03c"
+ },
+ {
+  "number": 21,
+  "name": "Stochastic Differential Equations",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/a671d0d2abe626c371fd5850ad670397_MIT18_S096F13_lecnote21.pdf",
+  "hash": "41cf2c10392b30aed7c81041bd880f5be4ae50c8b5c1c339251e101c97ed1314"
+ },
+ {
+  "number": 23,
+  "name": "Quanto Credit Hedging",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/c6a3c15db672e2bd462f3002da1e2262_MIT18_S096F13_lecnote23.pdf",
+  "hash": "a3adcb7dea1b27cfe656882ccd2247a64db13692a40fc2cdfee3b7282edbb455"
+ },
+ {
+  "number": 24,
+  "name": "HJM Model for Interest Rates and Credit",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/e4c52338bad489162192dd0cc44375ab_MIT18_S096F13_lecnote24.pdf",
+  "hash": "39633e6c6bf1273fd7ce420c860ad349230a1d1fffe7b303f315d46cbb152293"
+ },
+ {
+  "number": 25,
+  "name": "Ross Recovery Theorem",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/65ff25bf0160cee676bbc5540cdf951f_MIT18_S096F13_lecnote25.pdf",
+  "hash": "57131ede341a7f884b67d29110fbc4d3a5b897c37dffb1d48ace1c2d999f9b90"
+ },
+ {
+  "number": 26,
+  "name": "Introduction to Counterparty Credit Risk Conclusions",
+  "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/6a88ece1d51780a6a719cc620abc7c2f_MIT18_S096F13_lecnote26.pdf",
+  "hash": "15a5f70d0600a529f9aede11d190b4397bde98dd865f956b19f45f6734ab5eab"
+ }
+]

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="LYRA_THEME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="LOCAL_SESSION_TOKEN">
+<title>Lyra — 随课讲解</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="ui.css">
+<script src="ui.js" defer></script>
+<script src="bank.js" defer></script>
+<script src="appearance.js" defer></script>
+<script src="study.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="35" height="38" viewBox="0 0 36 38" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linecap="round"><path d="M9 3C9 8 3 11 4.5 19Q6 28 18 30Q30 28 31.5 19C33 11 27 8 27 3M7 10H29M13 34H23" stroke-width="2.4"/><path d="M11 11V27M15.67 11V29M20.33 11V29M25 11V27" stroke-width="1.45"/></g></svg>Lyra</div>
+  <nav>
+    <button id="reportBtn">反馈</button><button id="setupBadge" hidden>下载进度</button><button id="memoBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>学习记忆</button>
+    <button id="settingsBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M3 7h8m5 0h5M3 17h4m5 0h9"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>模型设置</button>
+    <button id="appearance" title="切换到浅色" aria-label="切换到浅色"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.45 1.45M17.55 17.55 19 19M5 19l1.45-1.45M17.55 6.45 19 5"/></svg><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg></button>
+  </nav>
+</header>
+<main>
+<section class="left">
+  <div class="between sectionTitle"><h1>课程</h1><button class="flat" id="example"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M10 8.4v7.2l5.7-3.6Z" fill="currentColor" stroke="none"/></svg><span id="exampleLabel">体验示例</span></button><span class="badge" id="state">未共享</span></div>
+  <div class="sitebar" id="sitebar" hidden>
+    <button id="siteBack" title="网页后退">←</button><button id="siteReload" title="刷新">↻</button>
+    <span id="siteName"></span><button id="replacePage">换链接</button>
+  </div><div class="stage" id="stage">
+    <div id="welcome">
+      <div class="start">
+        <h2>打开课程</h2>
+        <p>将视频拖到这里，或选择打开方式</p>
+        <div class="choices">
+          <button class="primary" id="openFile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z"/></svg>本地视频</button>
+          <button id="openWeb" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m9 15 6-6m-5 0 4-4a4.2 4.2 0 0 1 6 6l-4 4m-2 0-4 4a4.2 4.2 0 0 1-6-6l4-4"/></svg>网页课程</button>
+          <button id="pick"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="20" height="16.5" rx="3"/><path d="M2 8.7h20M6 6.2h.1m3 0h.1"/></svg>跟随窗口</button>
+        </div>
+        <input id="filmFile" type="file" accept="video/*,.mp4,.webm,.m4v,.mov,.mkv" hidden>
+
+      </div>
+    </div>
+    <video muted autoplay playsinline hidden id="video"></video>
+    <div id="webStage" hidden>正在打开课程…</div><img id="webFrame" hidden alt="">
+    <div hidden id="lesson"><small id="demoLabel"></small><h2 id="demoTitle"></h2><pre id="demoText"></pre><div class="progress"><i id="demoProgress"></i></div></div>
+    <div hidden id="paused">跟随已暂停</div>
+  </div>
+
+  <div class="transport" id="transport" hidden>
+    <button id="rewind" title="回退 10 秒">↶ 10 秒</button>
+    <button id="play" title="播放或暂停">播放 / 暂停</button>
+    <button id="forward" title="前进 10 秒">10 秒 ↷</button>
+    <select id="speed" aria-label="播放速度"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select>
+    <button id="addSub">加载字幕</button><input type="file" id="subFile" accept=".srt,.vtt" hidden>
+    <button id="focusFilm" hidden>定位视频</button>
+  </div>
+  <div class="between line">
+    <div class="privacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Zm-3.5 9.5L11 14l4.5-5"/></svg><span id="source">仅跟随选定窗口，不保存原始音视频。</span></div>
+    <div id="sessionButtons" hidden><button id="pause">暂停</button> <button id="stop">停止</button></div>
+  </div>
+  <div id="transcript" hidden>
+    <div class="between transcriptHead"><strong>原文与译文</strong><span id="subCount"></span>
+      <button id="subFollow" class="flat">跟随中</button><button id="subMore" class="flat" aria-pressed="false">加高</button></div>
+    <div id="subFeed" tabindex="0" role="region" aria-label="本次课程字幕，可向上滚动回看"></div>
+    <button id="subGet" hidden>下载本机英译中 · 197 MB</button>
+    <div id="subMessage" role="status"></div>
+  </div>
+  <div id="soundLine"  hidden><span id="ear"></span><div id="captions"></div></div>
+  <div id="pageError" class="row" role="alert" hidden><span id="pageReason"></span><button type="button" id="retryPage">重新加载</button></div>
+  <div id="issue" role="alert" hidden></div>
+  <div class="course"><label for="course"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M3 4h7l2.5 3H21v12H3z"/></svg>课程名称</label>
+    <input id="course" maxlength="80" placeholder="选填，便于区分课程记忆"></div>
+  <details id="notes"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M4 4h16M4 9h16M4 14h9M4 19h7m4-2h6m-3-3v6"/></svg>补充讲义与笔记<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+    <textarea id="extra" maxlength="5000" rows="5" placeholder="粘贴字幕、讲义或笔记，也可以只用文字追问。"></textarea>
+    <button id="clearExtra" class="flat">清空补充内容</button>
+  </details>
+</section>
+<section class="right">
+  <div class="between sectionTitle"><h1>随课讲解</h1><button id="pop" title="在支持画中画的浏览器中可用"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="11" y="11" width="8" height="6" rx="1" fill="currentColor" stroke="none"/></svg><span id="popText">悬浮窗</span></button></div>
+  <div id="parking" hidden>助手已在悬浮窗中打开。关闭悬浮窗即可返回。</div>
+  <div id="panel">
+    <div class="between mini"><span id="where">未共享</span></div>
+    <div class="miniTools" hidden id="miniTools"><button id="miniPause">暂停</button><button id="miniStop">停止</button></div>
+    <div class="autoBar"><span id="signal"></span><span id="autoStatus" role="status"></span><button id="autoToggle" hidden>启用自动讲解</button></div>
+    <div id="aheadRow" hidden><span id="aheadInfo" role="status"></span><button id="endAhead" class="flat" title="停止备课并清除本次备课缓存，继续实时跟随">停止备课</button></div>
+    <div id="focusArea"><input id="focusOn" aria-label="这节课的难点" maxlength="160" placeholder="这节课想弄懂什么？（选填）">
+    <div class="sensitivity"><span>主动讲解</span><select id="level" aria-label="主动讲解频率"><option value="adaptive">按我的情况</option><option value="rare">只在明显卡住时</option><option value="wide">更主动</option></select></div>
+    </div>
+    <div class="views" role="group" aria-label="讲解深度"><button id="brief" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg>随课精讲</button><button id="deep" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>专题深讲</button></div>
+    <button id="bookBtn"><span><strong id="bookTitle">添加讲义或教材</strong><small id="bookState">按当前字幕、讲述或课件匹配原文</small></span><span aria-hidden="true">›</span></button>
+    <div class="practiceTools">
+    <button id="bankButton" title="导入或管理我的题库"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 3.5h9.5v17H4zm4 0v17M16 5l3.2-.7 3.2 14.8-3.2.7z"/></svg><span id="bankLabel">导入题库</span></button>
+    <details id="drillSettings"><summary><span>练习偏好</span><span class="foldAction"></span></summary>
+      <label for="challenge">题目难度</label><select id="challenge"><option value="auto">参考授权记忆</option><option value="guided">分步进阶</option><option value="normal">综合应用</option><option value="hard">挑战题</option></select>
+      <label for="examScope">目标考试</label><select id="examScope"><option value="any">自动匹配我导入的题库</option><option>18.06</option><option>18.05</option><option>18.01</option><option value="other">其他考试，仅限指定考试</option></select>
+      <input id="examName" hidden placeholder="填写考试名称和年份" maxlength="100">
+      <p>请导入有权使用的试题并核对出处。</p>
+    </details>
+    </div>
+    <div id="lead" hidden aria-live="polite"><div id="leadLabel"></div><div id="leadContent"></div></div>
+    <div id="subDock"></div>
+    <div id="autoBody">
+      <div id="insight" hidden aria-live="polite">
+        <div id="origin"></div><div id="proofLine" hidden></div><h2 id="concept"></h2>
+        <div id="bridge" hidden><strong id="bridgeName">先补背景</strong><div id="bridgeText"></div></div>
+        <div id="explain"></div><div id="conceptBlock" hidden><h3>概念与原文</h3><div id="conceptList"></div></div>
+        <div role="region" id="drill" aria-labelledby="drillTitle" hidden>
+      <div class="examTop"><span class="examBadge" id="examBadge">配套真题</span><strong id="drillTitle">官方真题</strong></div>
+      <div id="drillTopic"></div>
+      <div id="examPoint"></div>
+      <div id="checkText"></div><img id="paperScan" hidden alt="导入的原卷题目">
+      <div class="row examLinks"><a id="paper" target="_blank" rel="noopener noreferrer">查看原卷 ↗</a><a id="keyPDF" target="_blank" rel="noopener noreferrer">官方解答 ↗</a></div>
+      <p id="taskFormat"></p>
+      <textarea id="drillInput" rows="2" maxlength="1400" aria-label="作答，仅本页暂存"></textarea>
+      <div class="row taskButtons"><button id="markTask">核对数值</button><button id="hintToggle">看提示</button><button id="revealTask">看解析</button></div>
+      <div id="hintBox" hidden><div id="drillHint"></div></div>
+      <p id="taskNote" role="status"></p>
+      <div class="teaching" id="solutionBox" hidden><h3>推理过程</h3><div id="solution"></div><img id="answerScan" hidden alt="导入的答案页"></div>
+      <div class="row" id="taskFeedback" hidden><button id="easier">需要提示</button><button id="sameLevel">难度合适</button><button id="harder">加难</button></div>
+      <button id="tryLatest" hidden>跟到最新考点</button>
+      <div id="credit">题目由用户导入，来源由导入者核对。</div>
+        </div>
+        <div id="noOfficial" class="help" hidden></div>
+        <div class="teaching" id="reasonTextBox" hidden><h3>为什么</h3><div id="reasonText"></div></div>
+        <div class="teaching" id="caseTextBox" hidden><h3>补充示例 · 逐步验证</h3><div id="caseText"></div></div>
+        <aside id="reading" hidden><strong id="pageLabel"></strong><p id="pageQuote"></p><small>匹配的原文片段，推导与补充例子仍需核对。</small></aside>
+        <details id="sourceDetails"><summary id="evidenceTag">课程线索</summary><p id="evidence"></p></details>
+        <div id="reactions" hidden>
+          <div class="row">
+            <button type="button" id="understood" aria-pressed="false">这点我懂了</button>
+            <button type="button" id="unfamiliar" aria-pressed="false">以后再补</button>
+            <button type="button" id="undoReaction" hidden>撤销</button>
+          </div>
+          <div id="reactionNote" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
+      <div id="empty">
+        <svg class="folio" viewBox="0 0 124 80" width="118" height="76" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="currentColor" fill-opacity=".06" d="M8 21q28-6 54 7 24-13 54-7v48q-23-7-54 3-29-10-54-3z"/>
+          <path fill="var(--page)" d="M13 15q30-4 49 12 23-16 49-12v48q-22-5-49 8-21-11-49-8z"/>
+          <path fill="var(--leaf)" d="M19 9q26 0 43 18Q80 9 105 9v48q-24 0-43 14-19-14-43-14z"/>
+          <path d="M62 28v42M27 22q13 1 24 9M27 30q13 1 24 9M27 38q11 1 18 6M73 31q11-8 24-9M73 39q11-8 24-9M73 47q8-6 16-7"/>
+          <path d="M83 14v16l4-5 4 2V12" fill="currentColor" stroke="none"/>
+        </g></svg>
+        <h2 id="waitTitle">等待开课</h2><p id="waitText"></p><button id="connect">连接视觉模型</button>
+      </div>
+    </div>
+    <details id="review" hidden><summary id="reviewTitle">本次待复习</summary><div id="reviewItems"></div></details>
+    <details id="recap" hidden><summary id="historyTitle">之前的讲解</summary><div id="history"></div></details>
+    <div id="onDevice"></div>
+    <div id="autoInfo"></div>
+    <details id="manual">
+      <summary>继续追问</summary>
+      <div id="desk" aria-live="polite">
+      <div id="draft" hidden>
+        <div class="between"><h3>本次提问</h3><button class="flat" id="discard">清除本次</button></div>
+        <div id="questionEcho" class="copy"></div>
+        <img id="still" hidden alt="本次提问定格的课程画面">
+        <label class="check" id="attachRow"><input type="checkbox" id="attach">附上这张图</label>
+        <label class="check"><input type="checkbox" id="withMemo">附上偏好和本课记忆</label>
+        <details id="inspect"><summary>查看本次文字</summary><div id="prompt" class="copy"></div></details>
+        <p id="route"></p>
+        <div class="row"><button class="primary" id="send">确认发送</button><button id="copy">复制文字</button><button id="copyImg">复制截图</button></div>
+        <div class="help" id="notice" role="status"></div>
+      </div>
+      <div id="reply" hidden><h3 id="replyTitle">讲解</h3><div class="copy" id="answer"></div>
+        <button id="remember">把这次疑问加入本课记忆</button>
+      </div>
+    </div>
+    <div class="chips">
+      <button id="why"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.2 2.75Q12 12.3 12 14m0 2.8v.2"/></svg>这里为什么？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      <button id="prereq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M2 8 12 3l10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5"/></svg>缺什么基础？<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      <button id="quiz">配套练习</button>
+    </div>
+    <div class="composer">
+      <textarea id="question" maxlength="1800" rows="2" aria-label="问题" placeholder="问点什么…"></textarea>
+      <div class="between">
+        <span id="mode">仅本地整理</span>
+        <button id="compose" title="预览问题 (Ctrl + Enter)" aria-label="预览问题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+</main>
+<footer><span id="tip"></span><details id="counts"><summary id="countTitle">用量 · 本页</summary><p id="countBody"></p></details></footer>
+<dialog id="urlDialog">
+  <div class="between"><h2>打开网页课程</h2><button class="close" data-close="urlDialog" aria-label="取消">×</button></div>
+  <p>粘贴课程页面的 HTTPS 链接。网站将在单独的浏览区打开，先播放再决定是否开启讲解。</p>
+  <input type="url" id="pageUrl" placeholder="https://www.bilibili.com/video/…" aria-label="课程地址" autocomplete="off">
+  <div class="help" id="urlError"></div>
+  <div class="row"><button class="primary" id="loadPage">打开课程</button></div>
+</dialog>
+<dialog id="bookDialog" aria-labelledby="bookHeader">
+  <div class="between"><h2 id="bookHeader">课程资料</h2><button class="close" data-close="bookDialog" aria-label="关闭">×</button></div>
+  <p>仅在本页临时索引。启用后，找不到相符段落会等待下一条线索。原文和课程最好使用同一语言。</p>
+  <label for="bookFile" id="bookFormats"></label><input type="file" id="bookFile">
+  <label for="bookText">或粘贴教材段落</label><textarea id="bookText" maxlength="1200000" rows="4" placeholder="空行分段，保留公式和成立条件"></textarea>
+  <button id="applyBook">使用这段文字</button>
+  <div id="mitGroup" hidden><label for="mitNumber">MIT 18.S096 · 金融数学应用</label><select id="mitNumber"></select>
+  <button id="readMIT">从 MIT 获取本讲 PDF</button><small>连接 ocw.mit.edu，不上传课程或笔记。</small></div>
+  <p id="bookMessage" role="status"></p><button id="forgetBook" hidden>移除本次资料</button>
+</dialog>
+<dialog id="authorize">
+  <div class="between"><h2>本次自动讲解</h2><button class="close" data-close="authorize" aria-label="关闭">×</button></div>
+  <div id="recipient"></div>
+  <p id="scopeText">自动分析所选画面和近期主题、已讲过的标题，不再逐次确认。请优先选课程标签页，避免共享无关通知。</p>
+  <div id="prepChoice" hidden>
+    <label class="check"><input type="checkbox" id="allowAhead"><span>提前备课</span></label>
+    <p id="prepScope"></p>
+    <div id="auditChoice" hidden>
+      <label class="check"><input type="checkbox" id="auditAhead">备课后再核对一次</label>
+      <p id="auditCost"></p>
+    </div>
+  </div>
+  <div id="soundChoice" hidden>
+    <label class="check"><input id="useSound" type="checkbox"><span id="audioLabel">同时跟随课程标签页的声音</span></label>
+    <p id="speechConsent"></p>
+  </div>
+  <p id="textRequirement" role="alert" hidden></p>
+  <label for="language">课程原文语言</label>
+    <select id="language" aria-label="课程原文语言"><option value="auto">自动识别语言</option><option value="zh">中文</option><option value="en">英语</option><option value="ja">日语</option><option value="ko">韩语</option><option value="fr">法语</option><option value="de">德语</option><option value="es">西班牙语</option></select>
+  <label for="translateTo">字幕与转写 · 对照语言</label>
+  <select id="translateTo"><option value="auto">自动 · 外语译中，中文译英</option><option value="zh">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="off">仅显示原文</option></select>
+  <label class="check" id="allowTranslateRow"><input type="checkbox" id="allowTranslate">允许将字幕或转写另发给所选模型翻译，可能收费，计入本次次数</label>
+  <p id="translationHelp"></p>
+  <label for="budget">本次最多分析几次</label>
+  <select id="budget"><option id="noLimit" value="0" hidden>跟随到我停止</option><option value="30">30 次</option><option value="120" selected>120 次</option><option value="240">240 次</option></select>
+  <p id="costNote">实时讲解通常间隔至少 15 秒。翻译和复核另计，未显示的结果也可能计费。</p>
+  <label id="bookConsent" class="check" hidden><input id="shareBook" type="checkbox"><span id="bookPolicy"></span></label>
+  <label class="check"><input id="shareProfile" type="checkbox">本次允许使用下方学习记忆（含已选聊天摘录），可删减</label>
+  <p id="memoryHint">需要个性化讲解？可在「学习记忆」中导入聊天记录，勾选要保留的学习线索。未授权时不附带这些记录。</p><div id="memoPreview" class="copy"></div><button type="button" id="limitMemory" hidden>选择记忆范围</button>
+  <div hidden id="memoryScope"><label class="check"><input type="checkbox" id="usePrefs" checked>通用偏好</label><label class="check"><input type="checkbox" id="useNotes" checked>本课笔记</label><label class="check"><input type="checkbox" id="useEvents" checked>本课近期反馈与进度</label><p>本次难点会出现在预览中。不勾选附上记忆时只用于本机筛选。</p></div>
+  <label id="journalOption" class="check" hidden><input type="checkbox" id="journal">用 Windows 账户加密保存记忆与本课复习线索</label>
+  <div class="row"><button class="primary" id="approve">授权并选择窗口</button><button id="previewOnly">仅预览</button></div>
+</dialog>
+<dialog id="firstSteps" aria-labelledby="setupTitle">
+  <div class="between"><h2 id="setupTitle">选择讲解方式</h2><button class="close" data-close="firstSteps" aria-label="收起">×</button></div>
+  <p>只在你确认后下载。以后可以在「模型设置」中切换。</p>
+  <div class="bundle">
+    <h3>在这台电脑上运行</h3>
+    <p>课程画面和转写由本机处理，无需 API 密钥。下载自 GitHub、Hugging Face 和 PyPI，保存在软件目录的 models 文件夹。</p>
+    <div class="between"><strong>随课讲解与语音识别</strong><small>1.73 GB</small></div>
+    <progress id="aiProgress" max="100" value="0"></progress>
+    <div id="aiState" role="status"></div><button id="aiInstall" class="primary">下载并启用</button>
+    <div class="between"><strong>英文课程中英对照</strong><small>197 MB</small></div>
+    <progress id="mtProgress" max="100" value="0"></progress>
+    <div id="mtState" role="status"></div><button id="mtInstall">下载英译中</button>
+  </div>
+  <button id="apiInstead">使用自己的 API <span>›</span></button>
+  <p id="setupNote">OpenAI、DeepSeek、豆包、Claude、Gemini 或自定义接口。调用可能收费。</p>
+  <button id="later" class="flat">稍后设置，先体验示例</button>
+</dialog>
+<dialog id="feedback" aria-labelledby="feedbackTitle">
+  <div class="between"><h2 id="feedbackTitle">反馈与纠错</h2><button class="close" data-close="feedback" aria-label="关闭">×</button></div>
+  <p>反馈渠道 · 项目 Issues（公开可见）</p>
+  <label for="reportKind">问题类型</label><select id="reportKind"><option>讲解不符合课程</option><option>知识错误</option><option>概念遗漏或太浅</option><option>翻译或字幕</option><option>运行与卡顿</option><option>其他建议</option></select>
+  <label for="reportText">出现了什么问题？</label><textarea id="reportText" rows="4" maxlength="900" placeholder="可写下具体讲错的地方。请勿填写密码或密钥。"></textarea>
+  <label class="check"><input type="checkbox" id="reportContext">附上当前讲解、引用片段与进度</label>
+  <label for="reportPreview">发送前预览</label><textarea readonly id="reportPreview" rows="5"></textarea>
+  <p>不自动附加截图、账户或聊天记录。请检查并删除私人信息后到项目 Issues 自行提交。</p>
+  <div class="row"><button class="primary" id="reportMail">打开 Issues</button><button id="reportCopy">复制反馈</button><button id="reportExport">导出文本</button></div>
+  <div role="status" id="reportStatus"></div>
+</dialog>
+<dialog id="settings" aria-labelledby="modelTitle">
+  <div class="between"><h2 id="modelTitle">模型设置</h2><button class="close" data-close="settings" aria-label="关闭设置">×</button></div>
+  <div class="providerGrid" role="group" aria-label="选择模型服务商">
+    <button data-provider="openai">OpenAI</button><button data-provider="deepseek">DeepSeek</button><button data-provider="doubao">豆包</button>
+    <button data-provider="claude">Claude</button><button data-provider="gemini">Gemini</button><button data-provider="custom">自定义</button>
+  </div>
+  <p id="providerHelp"></p>
+  <div id="customRoute"><label for="endpoint">兼容接口地址</label>
+    <input id="endpoint" type="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:1234/v1/chat/completions">
+  </div>
+  <label for="model" id="modelLabel">模型 ID</label><input id="model" autocomplete="off" spellcheck="false" placeholder="填写服务商提供的模型 ID">
+  <label for="key" id="keyLabel">API 密钥</label><input id="key" type="password" autocomplete="off" placeholder="仅本次使用，Lyra 不保存密钥">
+  <label class="check"><input type="checkbox" id="textOnly"><span id="textMode">仅发送文字，使用字幕或本机转写</span></label>
+  <label class="check"><input type="checkbox" id="remote"><span id="remoteLabel">允许调用远程 HTTPS 接口</span></label>
+  <p id="modelNotice">外部调用可能收费。测试只发送「请回复 OK」。应用设置会结束当前分析。</p>
+  <div class="help" id="setNote" role="status" aria-live="polite"></div>
+  <div class="row modelActions"><button class="primary" id="saveSettings">应用设置</button><button id="testModel">测试连接</button><button id="clearSettings" class="flat">清除配置</button></div>
+  <div class="row localActions"><button id="manageInstall" hidden>管理本机模型与英译中</button><button id="useLocal" hidden>切回本机模型</button></div>
+</dialog>
+<dialog id="memory">
+  <div class="between"><h2>学习记忆</h2><button class="close" data-close="memory" aria-label="关闭记忆">×</button></div>
+  <p>手动填写的偏好与自动记录的接触史分开。接触过不代表已掌握。修改记忆会结束本次分析。每次使用记忆前可预览和选择范围。</p>
+  <details id="readHistory"><summary>从其他 AI 的聊天记录了解我</summary>
+    <p>选择完整导出包 ZIP、聊天 JSON 或 UTF-8 的 TXT、MD。只在此设备临时读取，扫描全部可识别对话，按学习相关表达筛选你说过的话。ZIP 只读 conversations、chats 系列 JSON，不读附件。纯文本请选自己的发言或学习总结。</p>
+    <input type="file" multiple id="historyFiles" accept=".zip,.json,.txt,.md">
+    <label class="check"><input type="checkbox" id="allowHistory">允许本次在本机读取所选文件的全部聊天文字</label>
+    <div class="row"><button id="readNow" disabled>开始读取</button><button id="dropHistory">取消并清除预览</button></div>
+    <p id="historyInfo" role="status"></p>
+    <div id="historyChoices"></div>
+    <div id="keepChoices" hidden>
+      <p>逐条勾选愿意使用的内容。添加后仍可在下方编辑。请删去隐私及不准确的推断。保存后才生效，模型权限在开始听课时单独确认。</p>
+      <div class="row"><button id="toPrefs">加入通用偏好</button><button id="toCourse">加入本课记忆</button></div>
+    </div>
+  </details>
+  <label for="prefs">所有课程通用的偏好与目标</label>
+  <textarea rows="3" id="prefs" maxlength="1200" placeholder="先解释直觉，再举一个数字例子。发现我理解错了请直说。"></textarea>
+  <label for="weak" id="memoLabel">本课记忆</label>
+  <textarea id="weak" rows="5" maxlength="4000" placeholder="哪些概念还需要补充？有哪些已学过？"></textarea>
+  <details id="learningLog"><summary>本课的学习记录</summary>
+    <p>来自自动讲解、可能的回看及你的反馈。可直接修改或删行，保存后生效。</p>
+    <textarea rows="6" id="eventText" maxlength="30000" placeholder="还没有记录"></textarea>
+    <div class="dates"><input type="date" id="dateFrom" aria-label="起始日期"><span>至</span><input type="date" id="dateTo" aria-label="结束日期"></div>
+    <button id="removePeriod">移除这段时间的本课记录</button>
+  </details>
+  <label class="check" id="persistOption" hidden><input type="checkbox" id="persist">用当前 Windows 账户加密保留学习记忆</label>
+  <div class="row"><button class="primary" id="saveMemo">保存学习记忆</button><button id="wipe">清空全部记忆</button></div>
+  <details id="vault"><summary>迁移记忆 · 加密文件</summary>
+    <p>导出包含偏好、所有课程笔记和学习记录，不含截图、密钥和对话。请保管好口令，忘记后无法找回。</p>
+    <label for="pass">文件口令（至少 8 个字符）</label>
+    <input type="password" id="pass" autocomplete="new-password">
+    <div class="row"><button id="export">保存并导出</button><button id="import">从文件恢复</button></div>
+    <input type="file" id="file" accept=".json" hidden>
+  </details>
+  <div class="help" id="memHelp" role="status"></div>
+</dialog>
+<dialog id="bankDialog">
+  <div class="between"><h2>我的题库</h2><button class="close" data-close="bankDialog" aria-label="关闭">×</button></div>
+  <p>选择你有权使用的官方试题。文件只由本机解析，确认导入后由 Windows 账户加密保存。题库、答案和作答不发送给模型。</p>
+  <div class="row"><button id="bankTemplate">下载 CSV 模板</button><button id="bankReload">重新载入</button></div>
+  <label for="bankFile">原卷或题库 · 每份不超过 32 MB</label>
+  <input type="file" id="bankFile" accept=".pdf,.xlsx,.xls,.csv,.json">
+  <div id="pdfSetup" hidden>
+    <p>按页收录原卷，可包含图表和扫描件。每题确认题号及考点。切换页码后请重新预览。</p>
+    <label for="bankPage">试题页码</label><input type="number" min="1" value="1" id="bankPage">
+    <label for="answerFile">可选 · 单独的答案 PDF</label><input type="file" id="answerFile" accept=".pdf">
+    <label for="answerPage">答案页码 · 留空不导入答案，未另选文件则取自原卷</label><input type="number" id="answerPage" min="1">
+  </div>
+  <button id="parseBank" class="primary">本机解析并预览</button>
+  <div class="help" id="bankStatus" role="status"></div>
+  <section id="bankDraft" hidden>
+    <p id="bankCount"></p><label for="bankPick">切换待导入题目</label><select id="bankPick"></select>
+    <div class="bankGrid">
+      <label>考试名称<input id="bank_exam" maxlength="120" placeholder="如 MIT 18.06"></label>
+      <label>科目<input id="bank_course" maxlength="120"></label>
+      <label>年份<input id="bank_year" maxlength="60"></label>
+      <label>题号<input id="bank_number" maxlength="80"></label>
+    </div>
+    <label>考点 · 用竖线分隔同义词<input id="bank_tags" maxlength="420" placeholder="特征向量 | eigenvector"></label>
+    <label>出处 · 官方机构和原卷名，或完整官方网址<input id="bank_source" maxlength="450"></label>
+    <label>难度<input id="bank_level" maxlength="32" placeholder="基础 / 中等 / 挑战"></label>
+    <button id="fillBank">把本题的考试、科目、年份和出处补到空白行</button>
+    <label>题干或读题范围<textarea id="bank_q" rows="3"></textarea></label><img id="bankImage" alt="原题页" hidden>
+    <label>答案<textarea id="bank_answer" rows="2"></textarea></label><img id="bankAnswer" alt="答案页" hidden>
+    <label>提示<textarea id="bank_hint" rows="2"></textarea></label>
+    <label>解析<textarea id="bank_why" rows="2"></textarea></label>
+    <label class="check"><input id="bankConfirm" type="checkbox">我确认本批试题来自所填的官方来源，已核对题号、考点与答案，允许本机保存并匹配。</label>
+    <button id="commitBank" class="primary">确认导入本批</button>
+  </section>
+  <h3>已导入</h3>
+  <p>仅本机可用，来源由导入者确认，Lyra 未独立核验。自动匹配时优先采用相符的导入题。</p>
+  <input id="bankSearch" placeholder="搜索题号、考点、考试名称"><div id="myItems"></div>
+</dialog>
+<noscript>需要启用 JavaScript 才能使用Lyra。</noscript>
+</body></html>
