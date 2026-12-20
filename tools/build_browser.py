@@ -103,6 +103,7 @@ z=out/'Lyra-0.5.7-Browser.zip'
 with ZipFile(z,'w',ZIP_DEFLATED) as bundle:
  bundle.write(browser,browser.name)
  bundle.write(root/'LICENSE.md','LICENSE.md')
+ bundle.write(root/'THIRD_PARTY.md','THIRD_PARTY.md')
  bundle.writestr('README.txt',notes.encode('utf-8-sig'))
 with ZipFile(z) as bundle:
  assert bundle.testzip() is None and bundle.read('Lyra.html')==browser.read_bytes()
